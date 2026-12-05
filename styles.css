@@ -1031,3 +1031,842 @@ html[data-theme="dark"] .additional-result p {
         font-size: 2.4rem;
     }
 }
+
+
+/* =====================================================
+   POLISHED UNIT V DESIGN — DASHBOARD & HERO FINISH
+   Keeps the existing lessons, quiz and interactions intact.
+===================================================== */
+
+:root {
+    --lime: #a9dc50;
+    --forest: #14281f;
+    --forest2: #244b36;
+    --shadow: 0 14px 38px rgba(24, 48, 34, .09);
+}
+
+body {
+    letter-spacing: .005em;
+}
+
+.header {
+    min-height: 82px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    backdrop-filter: blur(14px);
+}
+
+.brand > b {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(164, 211, 77, .18);
+}
+
+.header nav a {
+    position: relative;
+    padding: 9px 0;
+    font-size: 12px;
+    transition: color .2s ease;
+}
+
+.header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 4px;
+    background: var(--lime);
+    transition: right .2s ease;
+}
+
+.header nav a:hover::after,
+.header nav a:focus-visible::after {
+    right: 0;
+}
+
+/* A spacious single-column hero now that the code illustration is gone. */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 535px;
+    padding: clamp(76px, 9vw, 118px) max(7vw, calc((100% - 1120px)/2));
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(111, 157, 76, .25), transparent 30%),
+        radial-gradient(ellipse at 95% 90%, rgba(65, 112, 78, .24), transparent 35%),
+        linear-gradient(125deg, #12271e 0%, #1d3b2c 58%, #254b36 100%);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 440px;
+    height: 440px;
+    right: -115px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(195, 225, 169, .13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 38px rgba(195, 225, 169, .035),
+        0 0 0 82px rgba(195, 225, 169, .025),
+        0 0 0 132px rgba(195, 225, 169, .018);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 9px;
+    height: 9px;
+    right: 17%;
+    top: 23%;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow:
+        42px 58px 0 3px rgba(169, 220, 80, .28),
+        -85px 210px 0 1px rgba(169, 220, 80, .22),
+        115px 245px 0 2px rgba(169, 220, 80, .18);
+}
+
+.hero > div {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 790px);
+}
+
+.hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--lime);
+    font-size: 11px;
+    letter-spacing: .22em;
+}
+
+.hero .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--lime);
+}
+
+.hero h1 {
+    max-width: 850px;
+    margin-bottom: 22px;
+    font-size: clamp(54px, 7.2vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+}
+
+.hero h1 em {
+    color: var(--lime);
+}
+
+.hero .lead {
+    max-width: 620px;
+    margin: 0 0 24px;
+    color: #d7e4d9;
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.8;
+}
+
+.hero .btn {
+    min-height: 52px;
+    padding: 14px 23px;
+    border-radius: 12px;
+    font-size: 13px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.hero .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+}
+
+.hero .primary {
+    background: var(--lime);
+    color: #172a23;
+}
+
+.hero .primary:hover {
+    background: #b9eb68;
+}
+
+.hero .ghost {
+    border-color: rgba(224, 239, 226, .5);
+    background: rgba(255, 255, 255, .035);
+}
+
+.hero .ghost:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: .19em;
+}
+
+/* Stats strip */
+.stats {
+    position: relative;
+    z-index: 2;
+    width: min(1080px, calc(100% - 48px));
+    margin: -1px auto 0;
+    padding: 25px 22px;
+    border: 1px solid rgba(30, 60, 40, .07);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 18px 42px rgba(25, 53, 35, .08);
+}
+
+.stats div {
+    padding: 5px 12px;
+}
+
+.stats b {
+    font-size: 29px;
+}
+
+/* Shared interactive polish */
+.btn {
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.card,
+.panel,
+.lesson,
+.quiz,
+.dashboard-stat,
+.dashboard-progress-card,
+.achievement,
+.additional-question-card,
+.additional-result {
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.card:hover,
+.dashboard-stat:hover,
+.achievement:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(24, 48, 34, .12);
+}
+
+.section-title h2 {
+    letter-spacing: -.045em;
+}
+
+.card,
+.panel,
+.lesson,
+.quiz,
+.dashboard-stat,
+.dashboard-progress-card,
+.achievement,
+.additional-question-card,
+.additional-result {
+    border-radius: 18px;
+}
+
+.card {
+    padding: 27px;
+}
+
+.icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+}
+
+.lesson {
+    padding: 28px;
+}
+
+.dashboard-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 92% 15%, rgba(169, 220, 80, .2), transparent 28%),
+        linear-gradient(120deg, #173326, #315d40);
+    box-shadow: 0 16px 35px rgba(23, 53, 36, .13);
+}
+
+.dashboard-welcome h3 {
+    font-size: clamp(23px, 3vw, 30px);
+    letter-spacing: -.035em;
+}
+
+.dashboard-stat {
+    padding: 22px;
+}
+
+.dashboard-stat strong {
+    font-family: Manrope, Arial, sans-serif;
+    font-size: 29px;
+    letter-spacing: -.04em;
+}
+
+.dashboard-progress-card {
+    padding: 25px;
+}
+
+.achievement {
+    min-height: 78px;
+}
+
+/* Inputs and quiz controls */
+.student-entry,
+.practice-settings {
+    border-radius: 16px;
+}
+
+.student-entry input,
+.practice-setting select,
+.quiz-actions input {
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.student-entry input:focus,
+.practice-setting select:focus,
+.quiz-actions input:focus {
+    border-color: #8dbb42;
+    box-shadow: 0 0 0 4px rgba(164, 211, 77, .16);
+    outline: none;
+}
+
+.answers button,
+.additional-option {
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.answers button:hover:not(:disabled),
+.additional-option:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+/* Footer and back-to-top */
+footer {
+    padding-top: 42px;
+    padding-bottom: 42px;
+}
+
+#backToTop {
+    box-shadow: 0 8px 22px rgba(20, 40, 31, .2);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+#backToTop:hover {
+    transform: translateY(-3px);
+}
+
+/* Dark theme refinements */
+:root[data-theme="dark"] .stats,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .lesson,
+:root[data-theme="dark"] .quiz,
+:root[data-theme="dark"] .dashboard-stat,
+:root[data-theme="dark"] .dashboard-progress-card,
+:root[data-theme="dark"] .achievement,
+:root[data-theme="dark"] .practice-settings,
+:root[data-theme="dark"] .additional-question-card,
+:root[data-theme="dark"] .additional-result {
+    background-color: #1b2921;
+    border-color: #35483b;
+}
+
+:root[data-theme="dark"] .stats span,
+:root[data-theme="dark"] .muted {
+    color: #b5c3b8;
+}
+
+:root[data-theme="dark"] .hero {
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(111, 157, 76, .18), transparent 30%),
+        linear-gradient(125deg, #101b15 0%, #172c20 58%, #203b2b 100%);
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .header {
+        gap: 14px;
+    }
+
+    .header nav {
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 490px;
+    }
+
+    .hero::before {
+        right: -210px;
+    }
+
+    .stats {
+        width: min(100% - 32px, 1080px);
+    }
+}
+
+@media (max-width: 740px) {
+    .header {
+        min-height: 70px;
+    }
+
+    .hero {
+        min-height: 460px;
+        padding: 68px 25px 58px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 68px);
+    }
+
+    .hero::before {
+        width: 330px;
+        height: 330px;
+        right: -220px;
+        opacity: .7;
+    }
+
+    .stats {
+        width: calc(100% - 28px);
+        padding: 18px 10px;
+        gap: 13px;
+    }
+
+    .stats div {
+        justify-content: flex-start;
+    }
+
+    .dashboard-welcome {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 430px;
+        padding: 58px 21px 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 12vw, 56px);
+    }
+
+    .hero .lead {
+        font-size: 15px;
+    }
+
+    .hero .btn {
+        min-height: 48px;
+        padding: 12px 16px;
+    }
+
+    .hero-note {
+        font-size: 9px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats b {
+        font-size: 25px;
+    }
+
+    .stats span {
+        font-size: 11px;
+    }
+
+    .lesson {
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+        padding: 19px;
+    }
+
+    .lesson > b {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =====================================================
+   UNIT V — REFINED HERO & DASHBOARD FINISH
+   Visual-only improvements; existing page functionality
+   and component styles are preserved.
+===================================================== */
+
+.header {
+    min-height: 82px;
+    padding-left: max(28px, calc((100% - 1420px) / 2));
+    padding-right: max(28px, calc((100% - 1420px) / 2));
+    gap: 24px;
+}
+
+.header nav {
+    align-items: center;
+    gap: clamp(12px, 1.35vw, 25px);
+}
+
+.header nav a {
+    font-size: clamp(11px, .76vw, 14px);
+    transition: color .2s ease, transform .2s ease;
+}
+
+.header nav a:hover {
+    color: var(--lime);
+    transform: translateY(-1px);
+}
+
+.brand > b {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    box-shadow: 0 7px 18px #0002;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 610px;
+    padding: 78px 7vw 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 110%, #315b40 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, #355d45 0%, transparent 30%),
+        linear-gradient(125deg, #14271f 0%, #1b382b 52%, #203f30 100%);
+}
+
+.hero::before {
+    content: "</>";
+    position: absolute;
+    z-index: -1;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-8deg);
+    color: #c2e88a;
+    opacity: .045;
+    font: 800 clamp(180px, 23vw, 360px)/1 Manrope, sans-serif;
+    letter-spacing: -.12em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 430px;
+    height: 430px;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid #d8f0c018;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px #d8f0c00b,
+        0 0 0 75px #d8f0c008;
+    pointer-events: none;
+}
+
+.hero > div {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1040px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: #b5e76b;
+    font-size: 11px;
+    letter-spacing: .24em;
+}
+
+.hero .eyebrow::before,
+.hero .eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: #a4d34d;
+    opacity: .8;
+}
+
+.hero h1 {
+    margin: 0 auto 22px;
+    font-size: clamp(54px, 7.4vw, 100px);
+    line-height: 1.02;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+}
+
+.hero h1 em {
+    color: #a8dc50;
+    text-shadow: 0 8px 35px #a4d34d1c;
+}
+
+.hero .lead {
+    max-width: 690px;
+    margin: 0 auto 25px;
+    color: #d6e3d8;
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.8;
+}
+
+.hero .btn {
+    min-height: 52px;
+    margin: 8px 6px;
+    padding: 14px 24px;
+    border-radius: 11px;
+    font-size: 14px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.hero .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #0003;
+}
+
+.hero .primary {
+    background: linear-gradient(135deg, #b7e76a, #9dce43);
+    color: #172a23;
+}
+
+.hero .ghost {
+    border-color: #9aafa0;
+    background: #ffffff08;
+    color: #fff;
+}
+
+.hero .ghost:hover {
+    background: #ffffff18;
+}
+
+.hero .hero-note {
+    display: inline-block;
+    margin: 32px 0 0;
+    padding: 9px 15px;
+    border: 1px solid #d9ead51f;
+    border-radius: 30px;
+    background: #ffffff08;
+    color: #c0d0c2;
+    font-size: 10px;
+    letter-spacing: .19em;
+}
+
+.stats {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: -1px auto 0;
+    padding: 25px 28px;
+    border: 1px solid #e7ede4;
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 16px 38px #1a352511;
+}
+
+.stats div {
+    padding: 6px 12px;
+}
+
+.stats b {
+    font-size: 29px;
+}
+
+.card,
+.panel,
+.lesson,
+.quiz,
+.dashboard-stat,
+.dashboard-progress-card,
+.achievement,
+.additional-question-card,
+.additional-result {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.card:hover,
+.dashboard-stat:hover,
+.achievement:hover,
+.additional-question-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px #1a352516;
+    border-color: #cbdcbd;
+}
+
+.section-title h2 {
+    letter-spacing: -.045em;
+}
+
+.btn,
+.lesson-complete-btn,
+.theme-toggle,
+#backToTop {
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.btn:hover,
+.lesson-complete-btn:hover {
+    transform: translateY(-2px);
+}
+
+:focus-visible {
+    outline: 3px solid #a4d34d;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .header {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 68px 28px;
+    }
+
+    .hero::after {
+        width: 340px;
+        height: 340px;
+        right: -8%;
+    }
+}
+
+@media (max-width: 740px) {
+    .header {
+        min-height: 70px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 60px 22px 48px;
+    }
+
+    .hero::before {
+        right: -8%;
+        font-size: 210px;
+    }
+
+    .hero::after {
+        width: 260px;
+        height: 260px;
+        right: -22%;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 72px);
+    }
+
+    .hero .lead {
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 490px;
+        padding: 52px 18px 42px;
+    }
+
+    .hero .eyebrow {
+        font-size: 9px;
+        letter-spacing: .16em;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 12vw, 58px);
+    }
+
+    .hero .lead {
+        font-size: 15px;
+    }
+
+    .hero .btn {
+        min-height: 48px;
+        padding: 12px 17px;
+        font-size: 12px;
+    }
+
+    .hero .hero-note {
+        font-size: 8px;
+        letter-spacing: .12em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* FIX: remove the oversized decorative layer that was covering the
+   final letter of "Designing" in the hero heading. */
+.hero::before,
+.hero::after {
+    content: none !important;
+    display: none !important;
+}
+
+.hero > div {
+    width: min(100%, 1100px);
+}
+
+.hero h1 {
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.hero h1 em {
+    display: inline;
+}
